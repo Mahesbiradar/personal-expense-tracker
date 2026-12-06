@@ -1,6 +1,12 @@
-from app import config
+from flask import Blueprint, jsonify
 
+main_bp  = Blueprint("main", __name__)
 
-print(f"APP_NAME: {config.APP_NAME}")
-print(f"APP_ENV: {config.APP_ENV}")
-print(f"DEBUG: {config.DEBUG}")
+@main_bp.route("/health", methods=["GET"])
+def health_check():
+    """Verify that the Flask application is running."""
+    return jsonify({
+        "status": "ok",
+        "message": "Application is running"
+    }), 200
+
