@@ -3,5 +3,6 @@ SQLAlchemy
 psycopg[binary]
 pytest
 python-dotenv
+gunicorn
 
 
