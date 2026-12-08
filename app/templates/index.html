@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1f3f">
+  <title>Dashboard – Personal Expense Tracker</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+  <script src="/static/js/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <div class="app" id="app">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">₹</span>
+        <span class="brand-name">Personal Expense Tracker</span>
+      </div>
+
+      <nav class="nav">
+        <a class="nav-link" href="#dashboard" data-view-link="dashboard">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+          Dashboard
+        </a>
+        <a class="nav-link" href="#transactions" data-view-link="transactions">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1"/><circle cx="3.5" cy="12" r="1"/><circle cx="3.5" cy="18" r="1"/></svg>
+          Transactions
+        </a>
+      </nav>
+    </aside>
+    <div class="scrim" id="scrim" data-action="close-nav" hidden></div>
+
+    <div class="main">
+
+      <!-- Mobile top bar -->
+      <header class="topbar">
+        <button type="button" class="icon-btn icon-btn-light" id="menuBtn" data-action="toggle-nav"
+                aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+        <span class="topbar-title">Personal Expense Tracker</span>
+      </header>
+
+      <main class="content" id="main-content">
+
+        <!-- ============ DASHBOARD ============ -->
+        <section class="view" id="view-dashboard" aria-labelledby="dashboardTitle">
+          <div class="page-head">
+            <div>
+              <h1 id="dashboardTitle" tabindex="-1">Dashboard</h1>
+              <p class="page-sub">Welcome back. Here is where your money has gone so far.</p>
+              <p class="page-date"><time id="todayDate"></time></p>
+            </div>
+            <button type="button" class="btn btn-primary" data-action="add">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+              Add expense
+            </button>
+          </div>
+
+          <div class="banner banner-error" id="summaryBanner" role="alert" hidden>
+            <p id="summaryBannerText"></p>
+            <button type="button" class="btn btn-secondary btn-sm" data-action="retry-summary">Try again</button>
+          </div>
+
+          <div class="stats" aria-label="Summary">
+            <div class="stat stat-featured">
+              <p class="stat-label">Total spent</p>
+              <p class="stat-value" id="statTotal">…</p>
+              <p class="stat-note">Across all recorded expenses</p>
+            </div>
+            <div class="stat">
+              <p class="stat-label">Total expenses</p>
+              <p class="stat-value" id="statCount">…</p>
+              <p class="stat-note">Expenses recorded</p>
+            </div>
+            <div class="stat">
+              <p class="stat-label">Average expense</p>
+              <p class="stat-value" id="statAverage">…</p>
+              <p class="stat-note" id="statAverageNote">Total spent divided by expenses</p>
+            </div>
+            <div class="stat">
+              <p class="stat-label">Latest activity</p>
+              <p class="stat-value stat-value-sm" id="statLatest">…</p>
+              <p class="stat-note stat-note-clip" id="statLatestNote">Most recent expense date</p>
+            </div>
+          </div>
+
+          <div class="dash-grid">
+            <section class="card" aria-labelledby="categoryTitle">
+              <div class="card-head">
+                <h2 id="categoryTitle">Spending by category</h2>
+              </div>
+              <div id="categoryList" class="card-body"></div>
+            </section>
+
+            <section class="card" aria-labelledby="recentTitle">
+              <div class="card-head">
+                <h2 id="recentTitle">Recent transactions</h2>
+                <a class="link-btn" href="#transactions">View all transactions</a>
+              </div>
+              <div id="recentList" class="card-body"></div>
+            </section>
+          </div>
+        </section>
+
+        <!-- ============ TRANSACTIONS ============ -->
+        <section class="view" id="view-transactions" aria-labelledby="transactionsTitle" hidden>
+          <div class="page-head">
+            <div>
+              <h1 id="transactionsTitle" tabindex="-1">Transactions</h1>
+              <p class="page-sub">Every expense you have recorded, newest first.</p>
+              <p class="page-date" id="expensesCount"></p>
+            </div>
+            <button type="button" class="btn btn-primary" data-action="add">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+              Add expense
+            </button>
+          </div>
+
+          <div class="banner banner-error" id="expensesBanner" role="alert" hidden>
+            <p id="expensesBannerText"></p>
+            <button type="button" class="btn btn-secondary btn-sm" data-action="retry-expenses">Try again</button>
+          </div>
+
+          <section class="card">
+            <div id="expensesState"></div>
+            <div class="table-wrap" id="tableWrap" hidden>
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th scope="col">Description</th>
+                    <th scope="col" class="num">Amount</th>
+                    <th scope="col">Category</th>
+                    <th scope="col">Date</th>
+                    <th scope="col">Notes</th>
+                    <th scope="col"><span class="sr-only">Actions</span></th>
+                  </tr>
+                </thead>
+                <tbody id="expensesBody"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Add / edit dialog -->
+  <dialog class="dialog" id="expenseDialog" aria-labelledby="expenseDialogTitle">
+    <form id="expenseForm" novalidate>
+      <div class="dialog-head">
+        <h2 id="expenseDialogTitle">Add expense</h2>
+        <button type="button" class="icon-btn" data-action="close-dialog" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+
+      <div class="dialog-body">
+        <div class="banner banner-error" id="formError" role="alert" hidden></div>
+
+        <div class="field">
+          <label for="field-description">Description</label>
+          <input id="field-description" name="description" type="text" maxlength="150" autocomplete="off"
+                 aria-required="true" aria-describedby="error-description" autofocus>
+          <p class="field-error" id="error-description" hidden></p>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="field-amount">Amount</label>
+            <div class="input-prefix">
+              <span aria-hidden="true">₹</span>
+              <input id="field-amount" name="amount" type="text" inputmode="decimal" autocomplete="off"
+                     placeholder="0.00" aria-required="true" aria-describedby="error-amount">
+            </div>
+            <p class="field-error" id="error-amount" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="field-expense_date">Date</label>
+            <input id="field-expense_date" name="expense_date" type="date"
+                   aria-required="true" aria-describedby="error-expense_date">
+            <p class="field-error" id="error-expense_date" hidden></p>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="field-category">Category</label>
+          <input id="field-category" name="category" type="text" maxlength="50" autocomplete="off"
+                 list="categoryOptions" placeholder="e.g. Food" aria-required="true" aria-describedby="error-category">
+          <datalist id="categoryOptions"></datalist>
+          <p class="field-error" id="error-category" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="field-notes">Notes <span class="optional">(optional)</span></label>
+          <textarea id="field-notes" name="notes" rows="3" maxlength="500" aria-describedby="error-notes"></textarea>
+          <p class="field-error" id="error-notes" hidden></p>
+        </div>
+      </div>
+
+      <div class="dialog-foot">
+        <button type="button" class="btn btn-secondary" data-action="close-dialog">Cancel</button>
+        <button type="submit" class="btn btn-primary" id="submitBtn">Add expense</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Delete confirmation dialog -->
+  <dialog class="dialog dialog-sm" id="confirmDialog" aria-labelledby="confirmTitle" aria-describedby="confirmText">
+    <div class="dialog-head">
+      <h2 id="confirmTitle">Delete this expense?</h2>
+    </div>
+    <div class="dialog-body">
+      <div class="banner banner-error" id="confirmError" role="alert" hidden></div>
+      <p id="confirmText" class="confirm-text">This permanently removes the expense below. You can't undo this.</p>
+      <dl class="confirm-summary" id="confirmSummary"></dl>
+    </div>
+    <div class="dialog-foot">
+      <button type="button" class="btn btn-secondary" data-action="close-dialog" autofocus>Cancel</button>
+      <button type="button" class="btn btn-danger" id="confirmDeleteBtn">Delete expense</button>
+    </div>
+  </dialog>
+
+  <!-- Notifications -->
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+</body>
+</html>

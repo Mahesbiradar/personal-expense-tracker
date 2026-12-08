@@ -1,6 +1,6 @@
 #app/routes.py
 
-from flask import Blueprint, jsonify, request
+from flask import Blueprint, jsonify, request,render_template   
 from datetime import datetime
 from decimal import Decimal, InvalidOperation
 from app.database import get_db_session
@@ -13,6 +13,12 @@ from sqlalchemy import func
 main_bp  = Blueprint("main", __name__)
 
 MAX_EXPENSE_AMOUNT = Decimal("99999999.99")
+
+from flask import Blueprint, jsonify, request,render_template 
+@main_bp.route("/", methods=["GET"])
+def index():
+    """Serve the single-page frontend."""
+    return render_template("index.html")
 
 @main_bp.route("/health", methods=["GET"])
 def health_check():
